@@ -1,12 +1,7 @@
 ---
-- name: Validate that version_tag is provided
-  fail:
-    msg: "version_tag must be provided (e.g., -e version_tag=v1.12.1)"
-  when: version_tag | length == 0
-
 - name: Download ingestor archive
   ansible.builtin.get_url:
-    url: "{{ app_server_url }}/ingestor-{{ version_tag }}-rhel.tar.gz"
+    url: "{{ app_server_url }}/ingestor{% if version_tag %}-{{ version_tag }}-rhel{% endif %}.tar.gz"
     dest: /tmp/ingestor.tar.gz
   become: true
 

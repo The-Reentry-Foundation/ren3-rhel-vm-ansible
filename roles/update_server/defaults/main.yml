@@ -1,7 +1,7 @@
 ---
 update: false
 version_tag: ""
-archive_url: "https://apps.ren3.ai/downloads/rhel/server-{{ version_tag }}-rhel.tar.gz"
+archive_url: "https://apps.ren3.ai/downloads/rhel/server{% if version_tag %}-{{ version_tag }}-rhel{% endif %}.tar.gz"
 archive_path: "{{ app_home }}/files/server.tar.gz"
 target_dir: "{{ app_home }}/server"
 backup_dir: "{{ app_home }}/oldfiles"
